@@ -1,0 +1,74 @@
+{
+  "compare": [
+    {
+      "name": "cmp_std_lstm",
+      "backbone": "std",
+      "rnn": "lstm",
+      "seed": 0,
+      "steps": 800,
+      "params": 962626,
+      "train_minutes": 6.5,
+      "ms_per_line": 5.0,
+      "val_cer": 0.3740962644447717,
+      "val_wer": 0.8049166666666666,
+      "val_line_acc": 0.06,
+      "best_step": 800
+    },
+    {
+      "name": "cmp_std_gru",
+      "backbone": "std",
+      "rnn": "gru",
+      "seed": 0,
+      "steps": 800,
+      "params": 797762,
+      "train_minutes": 6.8,
+      "ms_per_line": 8.7,
+      "val_cer": 0.12745817181891114,
+      "val_wer": 0.37233333333333335,
+      "val_line_acc": 0.42,
+      "best_step": 800
+    },
+    {
+      "name": "cmp_light_lstm",
+      "backbone": "light",
+      "rnn": "lstm",
+      "seed": 0,
+      "steps": 800,
+      "params": 716114,
+      "train_minutes": 9.0,
+      "ms_per_line": 5.9,
+      "val_cer": 0.7848314621270817,
+      "val_wer": 0.9979166666666667,
+      "val_line_acc": 0.0025,
+      "best_step": 800
+    },
+    {
+      "name": "cmp_light_gru",
+      "backbone": "light",
+      "rnn": "gru",
+      "seed": 0,
+      "steps": 800,
+      "params": 551250,
+      "train_minutes": 9.2,
+      "ms_per_line": 9.9,
+      "val_cer": 0.2819913661222757,
+      "val_wer": 0.6795,
+      "val_line_acc": 0.1325,
+      "best_step": 800
+    }
+  ],
+  "final": {
+    "name": "final_std_gru",
+    "backbone": "std",
+    "rnn": "gru",
+    "seed": 0,
+    "steps": 4000,
+    "params": 797762,
+    "train_minutes": 52.3,
+    "ms_per_line": 10.5,
+    "val_cer": 0.02028699612308245,
+    "val_wer": 0.07954166666666666,
+    "val_line_acc": 0.83,
+    "best_step": 4000
+  }
+}
