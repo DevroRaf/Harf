@@ -1,4 +1,4 @@
-﻿"""Compare model versions, then train the winner longer and save it.
+"""Compare model versions, then train the winner longer and save it.
 
     python run_experiments.py              (about 2 hours on a laptop CPU)
     python run_experiments.py --quick      (a few minutes, just to test)

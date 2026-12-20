@@ -16,6 +16,8 @@ from collections import Counter
 from config import CORRECTIONS_FILE
 from text_codec import edit_distance
 
+PUNCT = ".,!?:;\"'()"
+
 
 class CorrectionMemory:
     def __init__(self, path=CORRECTIONS_FILE):
@@ -42,15 +44,21 @@ class CorrectionMemory:
                 pairs += list(zip(p[i1:i2], c[j1:j2]))
             elif op == "replace":       # e.g. "hel lo" -> "hello": store the joined form
                 pairs.append((" ".join(p[i1:i2]), " ".join(c[j1:j2])))
+        # store letters only: punctuation is left to the model, otherwise
+        # "world" -> "world," would add a second comma later ("world,,")
+        kept = []
         for wrong, right in pairs:
-            self.table.setdefault(wrong, Counter())[right] += 1
+            w, r = wrong.strip(PUNCT), right.strip(PUNCT)
+            if w and r and w != r:
+                self.table.setdefault(w, Counter())[r] += 1
+                kept.append((w, r))
         self.save()
-        return pairs
+        return kept
 
     # ---------------------------------------------------------------- apply
     def fix_word(self, word: str) -> str:
         # keep punctuation stuck to the word ("wrld," -> "world,")
-        core = word.strip(".,!?:;\"'()")
+        core = word.strip(PUNCT)
         if core and core != word and word not in self.table:
             start = word.find(core)
             return word[:start] + self.fix_word(core) + word[start + len(core):]
