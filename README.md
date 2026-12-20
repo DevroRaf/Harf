@@ -9,7 +9,7 @@ Course project for Artificial Intelligence [SOC4040], Inha University in Tashken
 
 ## How it works
 ```
-camera photo → find paper → find each line → CNN + LSTM reads the line → CTC turns it into letters → word memory fixes known mistakes → text
+camera photo → find paper → find each line → CNN + GRU reads the line → CTC turns it into letters → word memory fixes known mistakes → text
 ```
 
 ## Install (Windows)
@@ -38,7 +38,7 @@ Other commands:
 |---|---|
 | `python harf.py --image photo.jpg` | Use a photo instead of the camera |
 | `python harf.py --reset` | Forget everything learned in Train mode |
-| `python run_experiments.py` | Retrain and compare the 4 model versions (about 2 hours on a CPU) |
+| `python run_experiments.py` | Retrain and compare the 4 model versions (about 1.5 hours on a laptop CPU) |
 | `python finetune.py --steps 300` | Extra practice on all the lines you corrected |
 | `python synth_data.py` | Save example practice images to `docs/synthetic_examples.png` |
 
@@ -59,7 +59,9 @@ Tips for good results: dark pen, large letters, good light, and the paper fillin
 | `code/memory.py` | Remembers word fixes (`helo → hello`) | 12 |
 | `code/recognizer.py` | Loads the model and reads lines | — |
 | `models/harf_crnn.pt` | The trained base model | — |
-| `docs/results.md` | Experiment results table | — |
+| `docs/results.md` | Experiment results table (4 models compared) | — |
+| `docs/new_style_results.md` | Before vs after Train mode on an unseen handwriting style | — |
+| `code/new_style_experiment.py` | Runs that before/after test | — |
 | `docs/lecture_map.md` | Every code part mapped to its lecture, with Q&A notes | — |
 
 Your own data (line photos, corrections and your personal model) is saved in a `data/` folder **next to** this repository, so it is never uploaded.
